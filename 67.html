@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Nursing – Chapter 67 Exam</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(145deg, #b33e2c, #cf6f4a);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(145deg, #a13322, #c45f3a);
+            color: white;
+            padding: 20px 30px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 85px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 4px solid #631f14;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .header h1 {
+            font-size: 1.6rem;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        .counter {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            min-width: 100px;
+            text-align: center;
+            white-space: nowrap;
+            margin-left: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #fadbd2;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #c45f3a, #a13322);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 30px;
+            background: #fdefe9;
+        }
+        
+        .question-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border: 3px solid #eab39c;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .question-header {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .question-number {
+            background: linear-gradient(145deg, #c45f3a, #a13322);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(161,51,34,0.4);
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #5a1f14;
+            flex-grow: 1;
+            font-weight: 600;
+            padding-right: 15px;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            padding: 20px;
+            border: 3px solid #eab39c;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .option:hover {
+            background: #fcdccf;
+            border-color: #c45f3a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(196,95,58,0.15);
+        }
+        
+        .option-letter {
+            background: linear-gradient(145deg, #c45f3a, #a13322);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            border: 3px solid #a13322;
+        }
+        
+        .option.correct {
+            background: linear-gradient(145deg, #66bb6a, #43a047);
+            border-color: #43a047;
+            color: white;
+        }
+        
+        .option.correct .option-letter {
+            background: #43a047;
+            color: white;
+            border-color: #388e3c;
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(145deg, #ef5350, #e53935);
+            border-color: #e53935;
+            color: white;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #e53935;
+            color: white;
+            border-color: #d32f2f;
+        }
+        
+        .feedback-area {
+            flex-shrink: 0;
+        }
+        
+        .feedback {
+            padding: 25px;
+            border-radius: 15px;
+            display: none;
+            align-items: center;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            animation: slideIn 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .feedback.correct {
+            background: linear-gradient(145deg, #c8e6c9, #a5d6a7);
+            border: 3px solid #43a047;
+            color: #1b5e20;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: linear-gradient(145deg, #ffcdd2, #ef9a9a);
+            border: 3px solid #e53935;
+            color: #b71c1c;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        
+        .rationale {
+            background: linear-gradient(145deg, #fce5dc, #fad4c7);
+            border: 3px solid #b33e2c;
+            border-radius: 15px;
+            padding: 25px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .rationale.show {
+            display: block;
+        }
+        
+        .rationale h4 {
+            color: #a13322;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .rationale p {
+            color: #752818;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: #eab39c;
+            border-top: 3px solid #e0987a;
+            flex-shrink: 0;
+            height: 80px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(145deg, #c45f3a, #a13322);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(161,51,34,0.4);
+            background: linear-gradient(145deg, #a13322, #631f14);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(145deg, #90a4ae, #607d8b);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(96,125,139,0.4);
+            background: linear-gradient(145deg, #607d8b, #455a64);
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(145deg, #ef5350, #e53935);
+            color: white;
+            display: none;
+        }
+        
+        .btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(229,57,53,0.4);
+            background: linear-gradient(145deg, #e53935, #c62828);
+        }
+        
+        .btn-cancel.show {
+            display: flex;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                height: 75px;
+                padding: 15px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 15px;
+                font-size: 1.05rem;
+                gap: 15px;
+            }
+            
+            .option-letter {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .question-area {
+                padding: 20px;
+            }
+            
+            .navigation {
+                padding: 15px 20px;
+                height: 70px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .nav-buttons {
+                gap: 10px;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .header {
+                height: 70px;
+                padding: 15px 20px;
+            }
+            
+            .question-area {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="header-content">
+            <h1>🚨 Emergency Nursing (Chapter 67)</h1>
+            <div class="subtitle">25 NCLEX-style questions with rationales</div>
+        </div>
+        <div class="counter" id="counter">1/25</div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="main-content">
+        <div class="question-area">
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">1</div>
+                <div class="question-text" id="question"></div>
+            </div>
+            
+            <div class="options-container" id="options"></div>
+        </div>
+        
+        <div class="feedback-area">
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>📘 RATIONALE:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+            ⬅️ Previous
+        </button>
+        <div class="nav-buttons">
+            <button class="btn btn-cancel" id="cancelBtn" onclick="cancelSelection()">
+                ❌ Cancel
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Chapter 67: Emergency Nursing – 25 questions (exact from document)
+    const questions = [
+        {
+            id: 1,
+            question: "1. Which client should the nurse prioritize as needing emergent treatment, assuming no other injuries are present except the ones outlined?",
+            options: [
+                "A. A client with a blunt chest trauma with some difficulty breathing",
+                "B. A client with a sore neck who was immobilized in the field on a backboard with a cervical collar",
+                "C. A client with a possible fractured tibia with adequate pedal pulses",
+                "D. A client with an acute onset of confusion"
+            ],
+            correct: 0, // A
+            rationale: "The client with blunt chest trauma possibly has a compromised airway. Establishment and maintenance of a patent airway and adequate ventilation are prioritized over other health problems, including skeletal injuries and changes in cognition. (PTS:1 REF:p.2185)"
+        },
+        {
+            id: 2,
+            question: "2. A client has sustained multiple injuries from a gunshot wound while hunting in cold winter weather. The client has waited several hours for rescue and is transported in a helicopter to the emergency department. The nurse recognizes what additional factors are associated with increased mortality for this client?",
+            options: [
+                "A. Time of injury, hyperhidrosis, and thermal changes",
+                "B. Comorbidities, location of injury, and gravitational forces",
+                "C. Hypothermia, acidosis, and coagulopathy",
+                "D. Venous insufficiency, barometric changes, and fatigue"
+            ],
+            correct: 2, // C
+            rationale: "Major trauma can cause hypothermia, acidosis, and coagulopathy, sometimes called the 'triad of death' because each of these factors is associated with increased mortality. In this case the client was exposed to cold weather for several hours. The client had a gunshot wound that caused bleeding. Coagulopathy likely occurs immediately after massive trauma and shock. As the client with trauma perfusion worsens, lactic acid rapidly accumulates in the tissues, which ultimately results in severe metabolic acidosis. Thermal changes, gravitational forces, barometric changes, and fatigue are all related to stresses of flight, but they are not directly related to an increased mortality. Comorbidities, time, and location of injury can contribute to the client's survivability but are paired with choices that do not. Venous insufficiency and hyperhidrosis (excessive sweating) are not directly linked to this event. (PTS:1 REF:p.2192)"
+        },
+        {
+            id: 3,
+            question: "3. The nurse is admitting a client who is suspected of having heat stroke. What assessment finding would be most consistent with this diagnosis?",
+            options: [
+                "A. Widening pulse pressure",
+                "B. Hot, dry skin",
+                "C. Core body temperature of 99.0°F/37.2°C",
+                "D. Cheyne-Stokes respirations"
+            ],
+            correct: 1, // B
+            rationale: "Heat stroke is manifested by hot, dry skin, confusion, bizarre behavior, coma, elevated body temperature (usually 103°F/39.4°C or higher), tachypnea, hypotension, and tachycardia. A widening pulse pressure is more indicative of a heart defect or problem. Cheyne-Stokes respirations, a rare condition characterized by fast, shallow breathing followed by slow heavier breathing, followed by no breathing, are typically seen in clients with heart failure and stroke. (PTS:1 REF:p.2197)"
+        },
+        {
+            id: 4,
+            question: "4. A client is brought to the ED by ambulance after swallowing highly acidic toilet bowl cleaner 2 hours earlier. The client is alert and oriented. What is the care team's most appropriate treatment?",
+            options: [
+                "A. Administering syrup of ipecac",
+                "B. Performing a gastric lavage",
+                "C. Giving milk to drink",
+                "D. Referring to psychiatry"
+            ],
+            correct: 2, // C
+            rationale: "A client who has swallowed an acidic substance, such as toilet bowl cleaner, may be given milk or water to drink for dilution. Gastric lavage must be performed within 1 hour of ingestion. A psychiatric consult may be considered once the client is physically stable and it is deemed appropriate by the health care provider. Syrup of ipecac is no longer used in clinical settings. (PTS:1 REF:p.2203)"
+        },
+        {
+            id: 5,
+            question: "5. The paramedics bring a client who has suffered a sexual assault to the ED. What is important for the sexual assault nurse examiner to do when assessing a sexual assault victim?",
+            options: [
+                "A. Respect the client's privacy during assessment.",
+                "B. Shave all pubic hair for laboratory analysis.",
+                "C. Place items for evidence in plastic bags.",
+                "D. Bathe the client before the examination."
+            ],
+            correct: 0, // A
+            rationale: "The client's privacy and sensitivity must be respected because the client will be experiencing a stress response to the assault. Pubic hair is combed or trimmed for sampling. Paper bags are used for evidence collection because plastic bags retain moisture, which promotes mold and mildew that can destroy evidence. Bathing the client before the examination would destroy or remove key evidence. (PTS:1 REF:p.2212)"
+        },
+        {
+            id: 6,
+            question: "6. A client with a history of major depression is brought to the ED by the client's parents. Which of the following nursing actions is most appropriate?",
+            options: [
+                "A. Noting that symptoms of physical illness are not relevant to the current diagnosis",
+                "B. Asking if the client has ever thought about taking their own life",
+                "C. Conducting interviews in a brief and direct manner",
+                "D. Arranging for the client to spend time alone to consider their feelings"
+            ],
+            correct: 1, // B
+            rationale: "Establishing if the client has suicidal thoughts or intents helps identify the level of depression and intervention. Physical symptoms are relevant and should be explored. Allow the client to express feelings, and conduct the interview at a comfortable pace for the client. Never leave the client alone because suicide is usually committed in solitude. (PTS:1 REF:p.2215)"
+        },
+        {
+            id: 7,
+            question: "7. The nurse is caring for a client with alcohol withdrawal syndrome. What would be an appropriate nursing action to minimize the potential for hallucinations?",
+            options: [
+                "A. Engage the client in a process of health education.",
+                "B. Administer opioid analgesics as prescribed.",
+                "C. Place the client in a private, well-lit room.",
+                "D. Provide television or a radio as therapeutic distraction."
+            ],
+            correct: 2, // C
+            rationale: "The client should be placed in a quiet single room with lights on and in a calm, nonstressful environment. TV and radio stimulation should be avoided. Analgesics are not normally necessary, and would potentially contribute to hallucinations. Health education would be inappropriate while the client is experiencing acute withdrawal. (PTS:1 REF:p.2210)"
+        },
+        {
+            id: 8,
+            question: "8. An obtunded client is admitted to the ED after ingesting bleach. The nurse should prepare to assist with what intervention?",
+            options: [
+                "A. Prompt administration of an antidote",
+                "B. Gastric lavage",
+                "C. Administration of activated charcoal",
+                "D. Helping the client drink large amounts of water"
+            ],
+            correct: 3, // D
+            rationale: "The client who has ingested a corrosive poison, such as bleach, is given water or milk to drink for dilution. Gastric lavage is not used to treat ingestion of corrosives and activated charcoal is ineffective. There is no antidote for a corrosive substance such as bleach. (PTS:1 REF:p.2203)"
+        },
+        {
+            id: 9,
+            question: "9. A client with multiple injuries is brought to the emergency department by ambulance. The client has had his airway stabilized and is breathing on their own. The nurse does not see any active bleeding, but should suspect internal hemorrhage based on what finding?",
+            options: [
+                "A. Absence of bruising at contusion sites",
+                "B. Rapid pulse and decreased capillary refill",
+                "C. Increased BP with narrowed pulse pressure",
+                "D. Sudden diaphoresis"
+            ],
+            correct: 1, // B
+            rationale: "The nurse would anticipate that the pulse would increase and BP would decrease. Urine output would also decrease. An absence of bruising and the presence of diaphoresis would not suggest internal hemorrhage. (PTS:1 REF:p.2189)"
+        },
+        {
+            id: 10,
+            question: "10. A client is brought to the emergency room (ER) in an unconscious state and emergency surgery is needed. No family members are present, and the client does not have identification. What action by the nurse is the priority regarding consent for treatment?",
+            options: [
+                "A. Ask the social worker to come and sign the consent.",
+                "B. Contact the police to obtain the client's identity.",
+                "C. Obtain an emergency court order to treat the client.",
+                "D. Clearly document level of consciousness (LOC) and health status on the client's chart."
+            ],
+            correct: 3, // D
+            rationale: "When clients are unconscious and in critical condition, the condition and situation should be documented to administer treatment quickly and timely when no consent can be obtained by usual routes. According to the Emergency Medical Treatment and Active Labor Act (EMTALA), every ED with a Medicare provider agreement must perform a medical screening examination on all clients arriving with an emergency medical issue if their acute signs and symptoms could result in serious injury or death if left untreated. EDs are also required to provide treatment aimed at stabilizing each client's condition. A social worker is not asked to sign the consent. Finding the client's identity is not a priority. Obtaining a court order would take too long. (PTS:1 REF:p.2180)"
+        },
+        {
+            id: 11,
+            question: "11. A client is brought by friends to the ED after being involved in a motor vehicle accident. The client sustained blunt trauma to the abdomen. What nursing action would be most appropriate for this client?",
+            options: [
+                "A. Ambulate the client to expel flatus.",
+                "B. Place the client in a high Fowler position.",
+                "C. Immobilize the client on a backboard.",
+                "D. Place the client in a left lateral position."
+            ],
+            correct: 2, // C
+            rationale: "When admitted for blunt trauma, clients must be immobilized until spinal injury is ruled out. Ambulation, side-lying, and upright positioning would be contraindicated until spinal injury is ruled out. (PTS:1 REF:p.2195)"
+        },
+        {
+            id: 12,
+            question: "12. A client with a fractured femur presenting to the ED exhibits cool, moist skin, increased heart rate, and falling BP. The care team should consider the possibility of what complication of the client's injuries?",
+            options: [
+                "A. Myocardial infarction",
+                "B. Hypoglycemia",
+                "C. Hemorrhage",
+                "D. Peritonitis"
+            ],
+            correct: 2, // C
+            rationale: "The signs and symptoms the client is experiencing suggest a volume deficit from an internal bleed. That the symptoms follow an acute injury suggests hemorrhage rather than myocardial infarction or hypoglycemia. Peritonitis would be an unlikely result of a femoral fracture. (PTS:1 REF:p.2190)"
+        },
+        {
+            id: 13,
+            question: "13. A client who has been diagnosed with cholecystitis is being discharged home from the ED to be scheduled for later surgery. The client received morphine during the present ED admission and is visibly drowsy. When providing health education to the client, what would be the most appropriate nursing action?",
+            options: [
+                "A. Give written instructions to client.",
+                "B. Give verbal instructions to one of the client's family members.",
+                "C. Telephone the client the next day with verbal instructions.",
+                "D. Give verbal and written instructions to the client and a family member."
+            ],
+            correct: 3, // D
+            rationale: "Before discharge, verbal and written instructions for continuing care are given to the client and the family or significant others. Discharge teaching is completed prior to the client leaving the ED, so phoning the client the next day is not acceptable. (PTS:1 REF:p.2184)"
+        },
+        {
+            id: 14,
+            question: "14. A client who attempted suicide is being treated in the ED. The client is accompanied by the client's mother, father, and brother. When planning the nursing care of this family, the nurse should perform which of the following actions?",
+            options: [
+                "A. Refer the family to a psychiatrist in order to provide them with support.",
+                "B. Explore the causes of the client's suicide attempt with the family.",
+                "C. Encourage the family to participate in the bedside care of the client.",
+                "D. Ensure that the family receives appropriate crisis intervention services."
+            ],
+            correct: 3, // D
+            rationale: "It is essential that family crisis intervention services are available for families of ED clients. It would be inappropriate and insensitive to explore causes of the client's suicide attempt with the family. Family participation in bedside care is often impractical in the ED setting. Psychiatry is not the normal source of psychosocial support and crisis intervention. (PTS:1 REF:p.2187)"
+        },
+        {
+            id: 15,
+            question: "15. A client with multiple trauma is brought to the emergency department (ED) by ambulance after a fall while rock climbing. What is a responsibility of the ED nurse in this client's care?",
+            options: [
+                "A. Intubating the client",
+                "B. Notifying family members",
+                "C. Ensuring Intravenous (IV) access",
+                "D. Testing laboratory specimens"
+            ],
+            correct: 2, // C
+            rationale: "ED nursing responsibilities include ensuring airway and IV access. Nurses are not normally responsible for notifying family members. Nurses collect specimens, but are not responsible for testing . Health care providers or other team members with specialized training intubate the client. (PTS:1 REF:p.2193)"
+        },
+        {
+            id: 16,
+            question: "16. A client has been brought to the ED after suffering genitourinary trauma in an assault. Initial assessment reveals that the client's bladder is distended. What is the nurse's most appropriate action?",
+            options: [
+                "A. Withhold fluids from the client.",
+                "B. Perform intermittent urinary catheterization.",
+                "C. Insert a narrow-gauge indwelling urinary catheter.",
+                "D. Await orders following the urologist's assessment."
+            ],
+            correct: 3, // D
+            rationale: "Urethral catheter insertion when a possible urethral injury is present is contraindicated; a urology consultation and further evaluation of the urethra are required. The nurse would withhold fluids, but urologic assessment is the priority. (PTS:1 REF:p.2194)"
+        },
+        {
+            id: 17,
+            question: "17. A homeless person is admitted the ED during a blizzard, and is unable to feel the feet and lower legs. Core temperature is noted at 33.2°C (91.8°F). The client is intoxicated with alcohol at the time of admission and is visibly malnourished. What is the triage nurse's priority in the care of this client?",
+            options: [
+                "A. Addressing the client's hypothermia",
+                "B. Addressing the client's frostbite in his lower extremities",
+                "C. Addressing the client's alcohol intoxication",
+                "D. Addressing the client's malnutrition"
+            ],
+            correct: 0, // A
+            rationale: "The client may also have frostbite, but hypothermia takes precedence in treatment because it is systemic rather than localized. The alcohol abuse and the alteration in nutrition do not take precedence over the treatment of hypothermia because both problems are a less acute threat to the client's survival. (PTS:1 REF:p.2198)"
+        },
+        {
+            id: 18,
+            question: "18. A client admitted to the ED with severe diarrhea and vomiting is subsequently diagnosed with food poisoning. The nurse caring for this client assesses for signs and symptoms of fluid and electrolyte imbalances. For what signs and symptoms would this nurse assess? Select all that apply.",
+            options: [
+                "A. Dysrhythmias",
+                "B. Hypothermia",
+                "C. Hypotension",
+                "D. Hyperglycemia",
+                "E. Delirium"
+            ],
+            correct: [0,2,4], // A, C, E
+            rationale: "The client is assessed for signs and symptoms of fluid and electrolyte imbalances, including lethargy, rapid pulse rate, fever, oliguria, anuria, hypotension, and delirium. Hyperglycemia and hypothermia are not typically associated with fluid and electrolyte imbalances. (PTS:1 REF:p.2204)"
+        },
+        {
+            id: 19,
+            question: "19. A client is admitted to the ED with an apparent overdose of IV heroin. After stabilizing the client's cardiopulmonary status, the nurse should prepare to perform what intervention?",
+            options: [
+                "A. Administer a bolus of lactated Ringer.",
+                "B. Administer naloxone hydrochloride (Narcan).",
+                "C. Insert an indwelling urinary catheter.",
+                "D. Perform a focused neurologic assessment."
+            ],
+            correct: 1, // B
+            rationale: "Naloxone is an opioid antagonist that is given for the treatment of narcotic overdoses. There is no definitive need for a urinary catheter or for a bolus of lactated Ringer. The client's basic neurologic status should be ascertained during the rapid assessment, but a detailed examination is less important than administration of an antidote. (PTS:1 REF:p.2206)"
+        },
+        {
+            id: 20,
+            question: "20. A client is being treated for bites suffered during an assault. After the bites have been examined and documented by a forensic examiner, the nurse should perform what action?",
+            options: [
+                "A. Apply a dressing saturated with chlorhexidine.",
+                "B. Wash the bites with soap and water.",
+                "C. Arrange for the client to receive a hepatitis B vaccination.",
+                "D. Assess the client's immunization history."
+            ],
+            correct: 1, // B
+            rationale: "After forensic evidence has been gathered, cleansing with soap and water is necessary, followed by the administration of antibiotics and tetanus toxoid as prescribed. The client's immunization history does not directly influence the course of treatment, and hepatitis B vaccination is not indicated. Chlorhexidine bandages are not recommended. (PTS:1 REF:p.2200)"
+        },
+        {
+            id: 21,
+            question: "21. The ED nurse is planning the care of a client who has been admitted following a sexual assault. The nurse knows that all of the nursing interventions are aimed at what goal?",
+            options: [
+                "A. Encouraging the client to gain a sense of control over his or her life",
+                "B. Collecting sufficient evidence to secure a criminal conviction",
+                "C. Helping the client understand that this will not happen again",
+                "D. Encouraging the client to verbalize what happened during the assault"
+            ],
+            correct: 0, // A
+            rationale: "The goals of management are to provide support, to reduce the client's emotional trauma, and to gather available evidence for possible legal proceedings. All of the interventions are aimed at encouraging the client to gain a sense of control over his or her life. The client's well-being should be considered a priority over criminal proceedings. No health professional can guarantee the client's future safety and having the client verbalize the event is not a priority. (PTS:1 REF:p.2213)"
+        },
+        {
+            id: 22,
+            question: "22. The ED nurse admitting a client with a history of depression is screening the client for suicide risk. What assessment question should the nurse ask when screening the client?",
+            options: [
+                "A. 'How would you describe your mood over the past few days?'",
+                "B. 'Have you ever thought about taking your own life?'",
+                "C. 'How do you think that your life is most likely to end?'",
+                "D. 'How would you rate the severity of your depression right now on a 10-point scale?'"
+            ],
+            correct: 1, // B
+            rationale: "The nurse should address the client's possible plans for suicide in a direct yet empathic manner. The nurse should avoid oblique or indirect references to suicide and should not limit questions to the client's depression. (PTS:1 REF:p.2215)"
+        },
+        {
+            id: 23,
+            question: "23. A client is brought to the ED by two police officers. The client was found unconscious on the sidewalk, the client's face and hands covered in blood. At present, the client is verbally abusive and is fighting the staff in the ED, but appears medically stable. The decision is made to place the client in restraints. What action should the nurse perform when the client is restrained?",
+            options: [
+                "A. Frequently assess the client's skin integrity.",
+                "B. Inform the client about the likelihood of being charged with assault.",
+                "C. Avoid interacting with the client until the restraints are removed.",
+                "D. Take the opportunity to perform a full physical assessment."
+            ],
+            correct: 0, // A
+            rationale: "It is important to assess skin integrity when physical restraints are used. Criminal charges are not the responsibility of the nurse and the nurse should still interact with the client. A full physical assessment, however, would likely be delayed until the client is not combative. (PTS:1 REF:p.2210)"
+        },
+        {
+            id: 24,
+            question: "24. An emergency department (ED) nurse is triaging clients according to a triage severity rating. When assigning clients to a triage level, the nurse will consider the clients' acuity as well as what other variable?",
+            options: [
+                "A. The likelihood of a repeat visit to the ED in the next seven days",
+                "B. The resources that the client is likely to currently require",
+                "C. The client's or insurer's ability to cover the cost of care",
+                "D. Whether other hospitals are on diversionary status and ability to manage the client"
+            ],
+            correct: 1, // B
+            rationale: "With the emergency severity index (ESI), clients are assigned to triage levels based on both their acuity and their anticipated resource needs. ESI is a triage algorithm. The rating is from 1 to 5 with the most urgent clients rated as a 1 and the least urgent a 5. Ability to participate, the likelihood of repeat visits, and other hospitals' ability to take clients are not explicitly considered. (PTS:1 REF:p.2186)"
+        },
+        {
+            id: 25,
+            question: "25. A client in the critical care unit is prescribed crystalloid intravenous fluids. The nurse anticipates administering which fluid? Select all that apply.",
+            options: [
+                "A. Normal saline",
+                "B. Lactated Ringer",
+                "C. Dextrose 5% in water",
+                "D. Albumin",
+                "E. Hetastarch (TM)"
+            ],
+            correct: [0,1,2], // A, B, C
+            rationale: "These crystalloid solutions in various concentrations and combinations contain electrolytes and sometimes sugars: saline; lactated Ringer; 5% dextrose in water. IV solutions with larger molecules designed to expand IV volume with increased oncotic pressures include: albumin, Hespan, or Hetastarch. (PTS:1 REF:p.2193)"
+        }
+    ];
+
+    let currentQuestion = 0;
+    let selectedOption = null;
+    let answers = Array(questions.length).fill(null);
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        if (!q) return;
+
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        document.getElementById('progressBar').style.width = `${progress}%`;
+        document.getElementById('counter').textContent = `${currentQuestion + 1}/${questions.length}`;
+        document.getElementById('questionNumber').textContent = q.id;
+
+        document.getElementById('question').innerHTML = q.question;
+        loadOptions(q);
+
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+
+        document.getElementById('prevBtn').disabled = currentQuestion === 0;
+        const stored = answers[q.id - 1];
+        document.getElementById('nextBtn').disabled = stored === null || stored === undefined;
+        document.getElementById('nextBtn').textContent = currentQuestion >= questions.length - 1 ? 'Finish ➡️' : 'Next ➡️';
+    }
+
+    function loadOptions(q) {
+        const container = document.getElementById('options');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.innerHTML = `<div class="option-letter">${String.fromCharCode(65 + idx)}</div><div>${opt}</div>`;
+            div.onclick = () => selectOption(idx);
+            container.appendChild(div);
+        });
+
+        const saved = answers[q.id - 1];
+        if (saved !== null && saved !== undefined) {
+            selectOption(saved, true);
+        }
+    }
+
+    function selectOption(index, fromMemory = false) {
+        const q = questions[currentQuestion];
+        if (!fromMemory && selectedOption !== null) return;
+
+        if (!fromMemory) {
+            selectedOption = index;
+            answers[q.id - 1] = index;
+        }
+
+        highlightSelected(index, q);
+        showFeedback(index, q);
+        document.getElementById('nextBtn').disabled = false;
+        document.getElementById('cancelBtn').classList.add('show');
+    }
+
+    function highlightSelected(index, q) {
+        const opts = document.querySelectorAll('.option');
+        opts.forEach((opt, i) => opt.classList.remove('correct', 'incorrect'));
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        if (Array.isArray(q.correct)) {
+            correctIndices.forEach(ci => opts[ci]?.classList.add('correct'));
+            if (!correctIndices.includes(index)) {
+                opts[index]?.classList.add('incorrect');
+            }
+        } else {
+            if (index === q.correct) {
+                opts[index].classList.add('correct');
+            } else {
+                opts[index].classList.add('incorrect');
+                opts[q.correct].classList.add('correct');
+            }
+        }
+    }
+
+    function showFeedback(index, q) {
+        const fb = document.getElementById('feedback');
+        const icon = document.getElementById('feedbackIcon');
+        const text = document.getElementById('feedbackText');
+        const rationaleDiv = document.getElementById('rationale');
+        const rationaleP = document.getElementById('rationaleText');
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        const isCorrect = correctIndices.includes(index);
+
+        if (isCorrect) {
+            fb.className = 'feedback correct';
+            icon.textContent = '✅';
+            text.textContent = 'CORRECT! Well done.';
+        } else {
+            fb.className = 'feedback incorrect';
+            icon.textContent = '❌';
+            const letters = correctIndices.map(c => String.fromCharCode(65 + c)).join(', ');
+            text.textContent = `INCORRECT. The correct answer(s): ${letters}`;
+        }
+
+        fb.style.display = 'flex';
+        rationaleP.innerHTML = q.rationale;
+        rationaleDiv.classList.add('show');
+    }
+
+    function cancelSelection() {
+        const q = questions[currentQuestion];
+        selectedOption = null;
+        answers[q.id - 1] = null;
+        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct', 'incorrect'));
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+        document.getElementById('nextBtn').disabled = true;
+    }
+
+    function nextCard() {
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            selectedOption = null;
+            loadQuestion();
+        } else {
+            currentQuestion = 0;
+            loadQuestion();
+        }
+    }
+
+    function previousCard() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            const q = questions[currentQuestion];
+            selectedOption = answers[q.id - 1];
+            loadQuestion();
+        }
+    }
+
+    // keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        if (e.key >= '1' && e.key <= '4') selectOption(parseInt(e.key)-1);
+        else if (e.key >= 'a' && e.key <= 'd') selectOption(e.key.charCodeAt(0)-97);
+        else if (e.key >= 'A' && e.key <= 'D') selectOption(e.key.charCodeAt(0)-65);
+        else if (e.key === 'ArrowLeft' && !document.getElementById('prevBtn').disabled) previousCard();
+        else if (e.key === 'ArrowRight' && !document.getElementById('nextBtn').disabled) nextCard();
+        else if (e.key === 'Escape' && document.getElementById('cancelBtn').classList.contains('show')) cancelSelection();
+    });
+
+    loadQuestion();
+</script>
+</body>
+</html>
